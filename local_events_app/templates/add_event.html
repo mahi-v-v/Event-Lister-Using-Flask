@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a New Event</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/data">Upcoming Events</a>
+            <a href="/form">RSVP</a>
+            <!-- Link to the new page itself -->
+            <a href="/add_event">Add Event</a> 
+        </nav>
+    </header>
+
+    <main>
+        <h1>Add a New Event</h1>
+        <!-- This form POSTs to the /add_event route -->
+        <form action="/add_event" method="POST">
+            <label for="event_name">Event Name:</label>
+            <input type="text" id="event_name" name="event_name" required>
+
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="venue">Venue:</label>
+            <input type="text" id="venue" name="venue" required>
+
+            <button type="submit">Add Event</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 City Events</p>
+    </footer>
+</body>
+</html>

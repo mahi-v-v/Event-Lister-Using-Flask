@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP Success</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/data">Upcoming Events</a>
+            <a href="/form">RSVP</a>
+            <a href="/add_event">Add Event</a> 
+        </nav>
+    </header>
+
+    <main>
+        <h1>Thank You for Your RSVP!</h1>
+        <div class="confirmation-details">
+            <p>Your RSVP has been confirmed. Here are the details you provided:</p>
+            <p><strong>Name:</strong> {{ name }}</p>
+            <p><strong>Email:</strong> {{ email }}</p>
+            <!-- MODIFIED: Display the event name -->
+            <p><strong>Event:</strong> {{ event_name }}</p>
+            <p><strong>Number of Guests:</strong> {{ guests }}</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 City Events</p>
+    </footer>
+</body>
+</html>
+

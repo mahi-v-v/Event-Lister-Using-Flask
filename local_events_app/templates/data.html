@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Events</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/data">Upcoming Events</a>
+            <a href="/form">RSVP</a>
+            <a href="/add_event">Add Event</a>
+
+        </nav>
+    </header>
+
+    <main>
+        <h1>Upcoming Events Schedule</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>{{ header[0] }}</th>
+                    <th>{{ header[1] }}</th>
+                    <th>{{ header[2] }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                <tr>
+                    <td>{{ event[0] }}</td>
+                    <td>{{ event[1] }}</td>
+                    <td>{{ event[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 City Events</p>
+    </footer>
+</body>
+</html>
