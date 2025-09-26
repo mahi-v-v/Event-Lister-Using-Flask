@@ -44,13 +44,10 @@ def form():
         name = request.form.get('name')
         email = request.form.get('email')
         guests = request.form.get('guests')
-        # --- MODIFIED: Get the selected event from the form ---
         event_name = request.form.get('event') 
         
-        # --- MODIFIED: Pass the event_name to the success page ---
         return render_template('success.html', name=name, email=email, guests=guests, event_name=event_name)
 
-    # --- MODIFIED: Read events to pass to the form for the dropdown ---
     events = []
     with open('data.csv', 'r') as csvfile:
         reader = csv.reader(csvfile)
@@ -58,7 +55,6 @@ def form():
         for row in reader:
             events.append(row)
             
-    # --- MODIFIED: Pass the events list to the form template ---
     return render_template('form.html', events=events)
 
 
